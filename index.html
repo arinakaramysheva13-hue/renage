@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ренаж — авторские игрушки-обесы на сумки</title>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#150826;
+    --bg2:#2a1245;
+    --bg3:#3b1a5e;
+    --accent:#d6336c;
+    --accent2:#a63d8f;
+    --text:#f3eaff;
+    --muted:#b9a6d9;
+    --card:#241040;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Montserrat',Arial,sans-serif;
+    color:var(--text);
+    background:linear-gradient(160deg,var(--bg1) 0%,var(--bg2) 45%,var(--bg3) 75%,var(--bg1) 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  body.locked{overflow:hidden}
+  .gothic{font-family:'UnifrakturMaguntia','Old English Text MT',serif;}
+
+  /* ===== ЗВЁЗДЫ И СОЗВЕЗДИЯ ===== */
+  #sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .star{position:absolute;background:#fff;border-radius:50%;opacity:.7;animation:twinkle var(--d,3s) ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.9;transform:scale(1.15)}}
+  .constellation{position:absolute;stroke:rgba(214,51,108,.35);stroke-width:1;fill:none}
+  .constellation circle{fill:rgba(255,255,255,.8);stroke:none}
+
+  header,section,footer,nav{position:relative;z-index:2}
+
+  /* ===== ШАПКА ===== */
+  header{
+    padding:26px 40px 14px;
+    background:rgba(21,8,38,.55);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(214,51,108,.35);
+    position:sticky;top:0;z-index:50;
+  }
+  .header-top{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .logo{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-decoration:none;color:var(--text)}
+  .logo h1{font-size:44px;font-weight:400;color:#fff;text-shadow:0 0 18px rgba(214,51,108,.6),0 0 40px rgba(166,61,143,.4);letter-spacing:2px}
+  .logo .sub{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+  nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+  nav a{
+    color:var(--text);text-decoration:none;padding:8px 14px;border-radius:20px;
+    font-size:14px;transition:.25s;cursor:pointer;
+  }
+  nav a:hover{background:rgba(214,51,108,.25)}
+  nav a.active{background:var(--accent);color:#fff}
+  .icons{display:flex;gap:10px;margin-left:16px;flex-wrap:wrap;align-items:center}
+  .icon-btn{
+    width:42px;height:42px;border-radius:50%;
+    background:transparent;border:1.5px solid rgba(255,255,255,.85);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    position:relative;transition:.25s;
+  }
+  .icon-btn:hover{background:rgba(214,51,108,.3);border-color:var(--accent)}
+  .icon-btn svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .badge{
+    position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;
+    background:var(--accent);color:#fff;font-size:11px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;padding:0 4px;
+    opacity:0;transform:scale(.5);transition:.25s;
+  }
+  .badge.show{opacity:1;transform:scale(1)}
+
+  /* поиск */
+  .search-bar{display:none;flex-basis:100%;order:10;padding:12px 0 4px}
+  .search-bar.open{display:block}
+  .search-bar input{
+    width:100%;padding:12px 18px;border-radius:12px;border:1.5px solid rgba(255,255,255,.4);
+    background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:15px;outline:none;
+  }
+  .search-bar input:focus{border-color:var(--accent)}
+
+  /* ===== ГЕРОЙ ===== */
+  .hero{padding:90px 40px 60px;text-align:center;position:relative}
+  .hero h2{font-size:52px;font-weight:400;color:#fff;text-shadow:0 0 24px rgba(214,51,108,.5);margin-bottom:18px;line-height:1.2}
+  .hero p{font-size:18px;color:var(--muted);max-width:560px;margin:0 auto 30px;line-height:1.6}
+  .btn{
+    display:inline-block;padding:13px 32px;border-radius:30px;border:none;cursor:pointer;
+    font-family:inherit;font-size:15px;font-weight:600;transition:.25s;text-decoration:none;
+  }
+  .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 4px 20px rgba(214,51,108,.4)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(214,51,108,.55)}
+  .btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);margin-left:12px}
+  .btn-ghost:hover{border-color:var(--accent);background:rgba(214,51,108,.15)}
+
+  /* ===== ЭСТЕТИЧНЫЕ ОРНАМЕНТЫ НА ГЛАВНОЙ ===== */
+  .features{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;
+    max-width:1060px;margin:0 auto;padding:0 40px 60px;
+  }
+  .feature{
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:20px;padding:30px 22px;text-align:center;
+    transition:.3s;position:relative;overflow:hidden;
+  }
+  .feature::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(circle at 50% 0%,rgba(214,51,108,.22),transparent 65%);
+  }
+  .feature:hover{transform:translateY(-5px);border-color:rgba(214,51,108,.55);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+  .feature svg{
+    width:74px;height:74px;margin-bottom:14px;
+    stroke:var(--accent);fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;
+    filter:drop-shadow(0 0 10px rgba(214,51,108,.45));
+  }
+  .feature h3{font-size:16px;margin-bottom:8px;letter-spacing:.4px}
+  .feature p{font-size:13.5px;color:var(--muted);line-height:1.6}
+
+  .divider-ornament{
+    display:flex;align-items:center;justify-content:center;gap:16px;
+    color:rgba(214,51,108,.75);max-width:520px;margin:0 auto 46px;padding:0 20px;
+  }
+  .divider-ornament::before,.divider-ornament::after{
+    content:"";flex:1;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(214,51,108,.6),transparent);
+  }
+  .divider-ornament span{font-size:20px;letter-spacing:6px}
+
+  .section-title{text-align:center;margin-bottom:10px;font-size:34px;font-weight:400}
+  .section-sub{text-align:center;color:var(--muted);margin-bottom:36px;font-size:15px}
+
+  section.page{padding:70px 40px;max-width:1100px;margin:0 auto;display:none}
+  section.page.visible{display:block}
+  .page h2{font-size:38px;font-weight:400;margin-bottom:8px}
+  .page .lead{color:var(--muted);margin-bottom:34px;font-size:16px;line-height:1.6}
+
+  /* ===== КАРТОЧКИ ===== */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px}
+  .product{
+    background:var(--card);border-radius:18px;overflow:hidden;
+    border:1px solid rgba(255,255,255,.1);transition:.3s;display:flex;flex-direction:column;
+    cursor:pointer;
+  }
+  .product:hover{transform:translateY(-5px);box-shadow:0 12px 34px rgba(0,0,0,.45);border-color:rgba(214,51,108,.5)}
+  .product .ph{height:210px;display:flex;align-items:center;justify-content:center;position:relative;padding:14px}
+  .product .ph .stub{
+    width:100%;height:100%;border-radius:14px;position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .stub::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.28),transparent 55%),
+               radial-gradient(circle at 80% 85%,rgba(0,0,0,.35),transparent 60%);
+  }
+  .stub-letter{
+    font-family:'UnifrakturMaguntia','Old English Text MT',serif;
+    font-size:72px;line-height:1;color:rgba(255,255,255,.9);
+    text-shadow:0 4px 22px rgba(0,0,0,.45);position:relative;z-index:1;
+  }
+  .stub-tag{
+    position:absolute;bottom:10px;left:0;right:0;text-align:center;
+    font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.8);z-index:1;
+  }
+  .product .body{padding:16px;display:flex;flex-direction:column;flex:1}
+  .product h3{font-size:16px;margin-bottom:3px}
+  .product .who{color:var(--muted);font-size:12.5px;margin-bottom:10px;line-height:1.4;flex:1}
+  .product .price{color:var(--accent);font-weight:700;font-size:18px;margin-bottom:12px}
+  .product .price small{font-weight:500;font-size:12px;color:var(--muted);margin-left:4px}
+  .mini-actions{display:flex;gap:8px}
+  .add-cart{flex:1;padding:10px;border-radius:10px;border:none;cursor:pointer;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-weight:600;font-family:inherit;transition:.25s;font-size:13.5px}
+  .add-cart:hover{filter:brightness(1.15)}
+  .heart-btn,.eye-btn{
+    width:40px;border-radius:10px;background:transparent;cursor:pointer;flex-shrink:0;
+    border:1.5px solid rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;transition:.25s;
+  }
+  .heart-btn:hover,.eye-btn:hover{border-color:var(--accent);background:rgba(214,51,108,.2)}
+  .heart-btn svg,.eye-btn svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .heart-btn.active svg{fill:var(--accent);stroke:var(--accent)}
+
+  .no-results{
+    display:none;text-align:center;color:var(--muted);padding:50px 20px;font-size:15px;line-height:1.7;
+  }
+  .no-results.show{display:block}
+
+  /* ===== ПАНЕЛИ КОРЗИНЫ / ИЗБРАННОГО ===== */
+  .drawer{
+    position:fixed;top:0;right:-420px;width:380px;max-width:92vw;height:100vh;z-index:100;
+    background:rgba(30,12,55,.97);backdrop-filter:blur(12px);
+    border-left:1px solid rgba(214,51,108,.4);transition:right .35s ease;
+    display:flex;flex-direction:column;padding:24px;
+  }
+  .drawer.open{right:0}
+  .drawer h3{font-size:26px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+  .close-x{background:none;border:none;color:#fff;font-size:26px;cursor:pointer;line-height:1}
+  .drawer-items{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+  .drawer-empty{color:var(--muted);text-align:center;margin-top:40px;font-size:15px;line-height:1.6}
+  .d-item{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.05);border-radius:12px;padding:10px}
+  .d-item .thumb{width:52px;height:52px;border-radius:8px;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'UnifrakturMaguntia',serif;font-size:24px;color:rgba(255,255,255,.9)}
+  .d-item .t-name{font-size:14px}
+  .d-item .t-price{color:var(--accent);font-weight:700;font-size:13px;margin-top:2px}
+  .d-item .t-acts{margin-left:auto;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+  .rm{background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px}
+  .rm:hover{color:var(--accent)}
+  .to-cart{font-size:11px;padding:5px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.5);background:none;color:#fff;cursor:pointer;white-space:nowrap}
+  .to-cart:hover{border-color:var(--accent)}
+  .drawer-total{padding:14px 0;border-top:1px solid rgba(255,255,255,.15);display:flex;justify-content:space-between;font-weight:700;margin-top:12px}
+  .checkout{width:100%;padding:13px;border-radius:12px;border:none;cursor:pointer;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-weight:700;font-family:inherit;font-size:15px}
+  .checkout:hover{filter:brightness(1.15)}
+  .drawer-note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px;text-align:center}
+
+  .overlay{position:fixed;inset:0;background:rgba(10,4,20,.6);z-index:90;opacity:0;pointer-events:none;transition:.3s}
+  .overlay.show{opacity:1;pointer-events:auto}
+
+  /* ===== МОДАЛКА ТОВАРА ===== */
+  .product-modal{
+    position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;
+    padding:24px;background:rgba(8,3,16,.78);backdrop-filter:blur(8px);
+  }
+  .product-modal.open{display:flex;animation:fadeIn .25s ease}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .pm-card{
+    width:min(940px,100%);max-height:90vh;overflow-y:auto;position:relative;
+    background:linear-gradient(160deg,#2a1245,#1a0b30);
+    border:1px solid rgba(214,51,108,.45);border-radius:22px;
+    display:grid;grid-template-columns:1fr 1fr;
+    box-shadow:0 30px 80px rgba(0,0,0,.6);
+  }
+  .pm-art{
+    position:relative;min-height:340px;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;border-radius:22px 0 0 22px;
+  }
+  .pm-art::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.3),transparent 55%),
+               radial-gradient(circle at 80% 85%,rgba(0,0,0,.4),transparent 60%);
+  }
+  .pm-art .big-letter{
+    font-family:'UnifrakturMaguntia','Old English Text MT',serif;
+    font-size:140px;color:rgba(255,255,255,.92);
+    text-shadow:0 6px 40px rgba(0,0,0,.5);position:relative;z-index:1;
+  }
+  .zoom-btn{
+    position:absolute;bottom:16px;right:16px;z-index:2;
+    display:flex;align-items:center;gap:8px;
+    padding:9px 16px;border-radius:24px;cursor:pointer;
+    background:rgba(20,8,38,.72);border:1px solid rgba(255,255,255,.55);color:#fff;
+    font-family:inherit;font-size:13px;font-weight:600;transition:.25s;backdrop-filter:blur(4px);
+  }
+  .zoom-btn:hover{background:var(--accent);border-color:var(--accent)}
+  .zoom-btn svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  .pm-info{padding:30px 30px 32px;display:flex;flex-direction:column}
+  .pm-info h3{font-size:26px;margin-bottom:4px;line-height:1.25}
+  .pm-who{color:var(--muted);font-size:13.5px;margin-bottom:14px}
+  .pm-price{color:var(--accent);font-size:28px;font-weight:700;margin-bottom:18px}
+  .pm-price small{font-size:13px;font-weight:500;color:var(--muted);margin-left:6px}
+  .pm-desc{font-size:14.5px;line-height:1.7;color:#e6d9fb;margin-bottom:20px}
+  .pm-specs{list-style:none;margin-bottom:24px;border-top:1px solid rgba(255,255,255,.12)}
+  .pm-specs li{
+    display:flex;gap:12px;justify-content:space-between;
+    padding:9px 0;border-bottom:1px solid rgba(255,255,255,.09);font-size:13.5px;
+  }
+  .pm-specs b{color:var(--muted);font-weight:500;flex-shrink:0}
+  .pm-specs span{text-align:right;color:var(--text)}
+  .pm-actions{display:flex;gap:10px;margin-top:auto}
+  .pm-actions .add-cart{padding:14px;font-size:15px;border-radius:12px}
+  .pm-actions .heart-btn{width:52px;height:auto;border-radius:12px}
+  .pm-close{
+    position:absolute;top:14px;right:16px;z-index:5;
+    width:38px;height:38px;border-radius:50%;cursor:pointer;
+    background:rgba(20,8,38,.7);border:1px solid rgba(255,255,255,.45);color:#fff;
+    font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;transition:.25s;
+  }
+  .pm-close:hover{background:var(--accent);border-color:var(--accent)}
+
+  /* ===== ЛАЙТБОКС ===== */
+  .lightbox{
+    position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;
+    background:rgba(5,2,10,.95);padding:24px;cursor:zoom-out;
+  }
+  .lightbox.open{display:flex;animation:fadeIn .2s ease}
+  .lb-art{
+    width:min(620px,92vw);height:min(620px,80vh);border-radius:20px;
+    display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+    border:1px solid rgba(255,255,255,.22);
+    box-shadow:0 0 90px rgba(214,51,108,.35);
+  }
+  .lb-art::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.3),transparent 55%),
+               radial-gradient(circle at 80% 85%,rgba(0,0,0,.4),transparent 60%);
+  }
+  .lb-art span{
+    font-family:'UnifrakturMaguntia','Old English Text MT',serif;
+    font-size:180px;color:rgba(255,255,255,.92);text-shadow:0 8px 50px rgba(0,0,0,.55);position:relative;z-index:1;
+  }
+  .lb-hint{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:rgba(255,255,255,.55);font-size:13px}
+
+  /* ===== О НАС / КАК НОСИТЬ / ОТЗЫВЫ / КОНТАКТЫ ===== */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+  @media(max-width:820px){.two-col{grid-template-columns:1fr}}
+  .info-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:22px;margin-bottom:16px;line-height:1.75;font-size:15px;color:var(--text)}
+  .info-card b{color:#fff}
+  .info-card .gothic{font-size:22px;display:block;margin-bottom:8px;color:#fff}
+  .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .fact{
+    padding:8px 16px;border-radius:20px;font-size:12.5px;letter-spacing:.3px;
+    background:rgba(214,51,108,.15);border:1px solid rgba(214,51,108,.45);color:#ffd9e7;
+  }
+
+  /* слайд-шоу */
+  .slideshow{
+    position:relative;max-width:880px;margin:0 auto;border-radius:22px;overflow:hidden;
+    border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);
+  }
+  .slides-track{display:flex;transition:transform .55s cubic-bezier(.4,0,.2,1)}
+  .slide{min-width:100%;padding:30px 30px 34px;text-align:center;display:flex;flex-direction:column;align-items:center}
+  .slide-art{width:min(360px,80%);height:auto;display:block}
+  .slide h3{font-size:21px;margin:16px 0 8px}
+  .slide p{color:var(--muted);font-size:14.5px;line-height:1.65;max-width:520px}
+  .slide .slide-tag{
+    display:inline-block;margin-top:14px;font-size:11.5px;letter-spacing:2px;text-transform:uppercase;
+    color:#ffd9e7;background:rgba(214,51,108,.18);border:1px solid rgba(214,51,108,.45);
+    padding:6px 14px;border-radius:16px;
+  }
+  .slide-nav{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:42px;height:42px;border-radius:50%;cursor:pointer;
+    background:rgba(20,8,38,.72);border:1px solid rgba(255,255,255,.45);color:#fff;
+    font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;transition:.25s;
+  }
+  .slide-nav:hover{background:var(--accent);border-color:var(--accent)}
+  .slide-nav.prev{left:12px}
+  .slide-nav.next{right:12px}
+  .dots{display:flex;gap:10px;justify-content:center;padding:0 0 18px}
+  .dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.28);cursor:pointer;transition:.25s;border:none;padding:0}
+  .dot.active{background:var(--accent);transform:scale(1.35)}
+
+  /* отзывы */
+  .reviews-summary{
+    display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+    border-radius:16px;padding:20px 26px;margin-bottom:30px;
+  }
+  .reviews-summary .score{font-size:40px;font-weight:700;color:#fff;line-height:1}
+  .reviews-summary .score small{font-size:15px;color:var(--muted);font-weight:500}
+  .reviews-summary .meta{font-size:13.5px;color:var(--muted);line-height:1.6}
+  .stars{color:#ffb84d;letter-spacing:3px;font-size:15px}
+  .review{background:rgba(255,255,255,.05);border-left:3px solid var(--accent);border-radius:0 14px 14px 0;padding:18px 20px;margin-bottom:16px;line-height:1.65}
+  .review .rev-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px}
+  .review .rev-name{font-weight:600;font-size:14.5px}
+  .review .rev-date{color:var(--muted);font-size:12px;margin-left:auto}
+  .review .rev-prod{
+    font-size:12.5px;color:#ffd9e7;background:rgba(214,51,108,.16);
+    border:1px solid rgba(214,51,108,.4);border-radius:12px;padding:3px 10px;
+  }
+  .review .rev-text{font-size:14.5px;color:var(--text)}
+  .review .rev-more{color:var(--muted);font-size:12px;margin-top:10px}
+
+  /* контакты */
+  .contact-list{list-style:none;margin-bottom:8px}
+  .contact-list li{margin-bottom:14px;font-size:15px;line-height:1.6}
+  .contact-list b{color:var(--accent);font-weight:600}
+  .contact-list a{color:var(--text);text-decoration:none;border-bottom:1px dashed rgba(214,51,108,.55);transition:.25s}
+  .contact-list a:hover{color:var(--accent)}
+  .qr-box{
+    background:#fff;border-radius:18px;padding:16px;display:inline-block;
+    text-align:center;box-shadow:0 10px 34px rgba(0,0,0,.45);
+  }
+  .qr-box img{display:block;border-radius:8px;width:200px;height:200px}
+  .qr-box p{color:#2a1245;font-size:12px;margin-top:10px;font-weight:600;line-height:1.4;max-width:200px}
+  .contact-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+
+  /* ===== ПОДВАЛ ===== */
+  footer{
+    text-align:center;padding:34px 20px;margin-top:30px;
+    background:rgba(15,5,28,.8);border-top:1px solid rgba(214,51,108,.35);
+    color:var(--muted);font-size:14px;line-height:1.8;
+  }
+  footer .gothic{font-size:26px;color:#fff}
+
+  @media(max-width:760px){
+    header{padding:18px 18px 10px}
+    .logo h1{font-size:34px}
+    nav{order:3;margin-left:0;width:100%;justify-content:center}
+    .icons{margin-left:auto}
+    .hero{padding:60px 20px 44px}
+    .hero h2{font-size:34px}
+    .features{padding:0 20px 40px}
+    section.page{padding:44px 20px}
+    .page h2{font-size:30px}
+    .pm-card{grid-template-columns:1fr;max-height:88vh}
+    .pm-art{min-height:240px;border-radius:22px 22px 0 0}
+    .pm-art .big-letter{font-size:100px}
+    .pm-info{padding:22px}
+    .pm-close{top:10px;right:10px}
+    .slide-nav{width:36px;height:36px}
+    .slide{padding:20px 16px 26px}
+  }
+</style>
+</head>
+<body>
+
+<div id="sky"></div>
+
+<header>
+  <div class="header-top">
+    <a class="logo" href="#home" data-nav="home">
+      <h1 class="gothic">Ренаж</h1>
+      <span class="sub">Авторские игрушки-обесы на сумки</span>
+    </a>
+    <nav id="mainNav">
+      <a href="#home" data-nav="home" class="active">Главная</a>
+      <a href="#catalog" data-nav="catalog">Каталог</a>
+      <a href="#about" data-nav="about">О нас</a>
+      <a href="#care" data-nav="care">Как носить</a>
+      <a href="#reviews" data-nav="reviews">Отзывы</a>
+      <a href="#contacts" data-nav="contacts">Контакты</a>
+    </nav>
+    <div class="icons">
+      <button class="icon-btn" id="searchBtn" title="Поиск">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+      </button>
+      <button class="icon-btn" id="favBtn" title="Понравившиеся">
+        <svg viewBox="0 0 24 24"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 7 5.6 4.9 8.2 4.9c1.6 0 3 .8 3.8 2 .8-1.2 2.2-2 3.8-2 2.6 0 4.7 2.1 4.7 4.7 0 3.7-3.5 6.9-8.5 10.9z"/></svg>
+        <span class="badge" id="favCount">0</span>
+      </button>
+      <button class="icon-btn" id="cartBtn" title="Корзина">
+        <svg viewBox="0 0 24 24"><path d="M6 7h12l1.5 13.5H4.5L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+        <span class="badge" id="cartCount">0</span>
+      </button>
+      <div class="search-bar" id="searchWrap">
+        <input type="text" id="searchInput" placeholder="Найти обеса… (по названию или истории)">
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= ГЛАВНАЯ ================= -->
+<section id="home">
+  <div class="hero">
+    <h2>«Ренаж» — Твоя сумка,<br>твоя история</h2>
+    <p>Уникальные авторские игрушки-обесы, которые оживят твой образ. Носи искусство с собой.</p>
+    <a class="btn btn-primary" href="#catalog" data-nav="catalog">В каталог</a>
+    <a class="btn btn-ghost" href="#about" data-nav="about">Узнать больше</a>
+  </div>
+
+  <div class="divider-ornament"><span>✦ ❦ ✦</span></div>
+
+  <div class="features">
+    <div class="feature">
+      <svg viewBox="0 0 64 64">
+        <path d="M40 10a20 20 0 1 0 0 34 16 16 0 1 1 0-34z"/>
+        <path d="M12 16l1.6 4.4L18 22l-4.4 1.6L12 28l-1.6-4.4L6 22l4.4-1.6z"/>
+        <circle cx="48" cy="14" r="1.6"/>
+        <circle cx="52" cy="30" r="1.2"/>
+        <circle cx="20" cy="50" r="1.4"/>
+      </svg>
+      <h3>Ручная лепка и шитьё</h3>
+      <p>Каждая деталь — вручную: от мордочки и крылышек до последнего стежка и крепления.</p>
+    </div>
+    <div class="feature">
+      <svg viewBox="0 0 64 64">
+        <path d="M32 22c-6-9-16-10-16-2 0 6 8 12 16 20 8-8 16-14 16-20 0-8-10-7-16 2z"/>
+        <path d="M32 8v8M32 48v8M10 32h8M46 32h8"/>
+        <circle cx="32" cy="32" r="2.4"/>
+      </svg>
+      <h3>Авторский дизайн</h3>
+      <p>Стабильные коллекционные образы и игрушка по вашему эскизу или описанию.</p>
+    </div>
+    <div class="feature">
+      <svg viewBox="0 0 64 64">
+        <circle cx="24" cy="24" r="10"/>
+        <path d="M31 31l18 18M44 44l5-5M49 49l5-5"/>
+        <path d="M20 20l3 3"/>
+      </svg>
+      <h3>Без сюрпризов</h3>
+      <p>Никаких «слепых коробок»: вы точно знаете, какая игрушка и какого качества приедет.</p>
+    </div>
+  </div>
+
+  <div class="divider-ornament"><span>✦</span></div>
+
+  <h2 class="section-title">Популярное</h2>
+  <p class="section-sub">Три образа, которые заказывают чаще всего</p>
+  <div class="grid" id="popularGrid" style="max-width:1060px;margin:0 auto;padding:0 40px 70px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"></div>
+</section>
+
+<!-- ================= КАТАЛОГ ================= -->
+<section id="catalog" class="page">
+  <h2>Каталог</h2>
+  <p class="lead">Все игрушки «Ренаж». Нажмите на карточку — откроется полный разворот с описанием, характеристиками и зумом.</p>
+  <div class="grid" id="catalogGrid"></div>
+  <div class="no-results" id="noResults">
+    Ничего не нашлось ✦<br>Попробуйте другое название или загляните в Telegram — возможно, эта игрушка уже в работе.
+  </div>
+</section>
+
+<!-- ================= О НАС ================= -->
+<section id="about" class="page">
+  <h2>О нас</h2>
+  <p class="lead">Маленькая мастерская одного человека — и большая любовь к игрушкам на сумки.</p>
+
+  <div class="two-col">
+    <div>
+      <div class="info-card">
+        <span class="gothic">Привет, я Арина</span>
+        Я одна всё делаю и создаю: придумываю образ, леплю, шью, собираю и упаковываю каждую игрушку. Мне важно, чтобы вещь получилась яркой, характерной и по-настоящему вашей. «Ренаж» — это про характер, ручную работу и немного магии в деталях.
+        <div class="facts">
+          <span class="fact">Всё делаю сама</span>
+          <span class="fact">2 вечера на обвес</span>
+          <span class="fact">Ручная лепка и шитьё</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <span class="gothic">Откуда имя «Ренаж»</span>
+        Название родилось из моего имени: я Арина, а родные ласково зовут меня Рина, Риночка. А ещё, как выяснилось, Ренаж — это город во Франции. Так в одном слове встретились я и немного парижского настроения — романтика, лёгкость и чуть-чуть готики.
+      </div>
+    </div>
+
+    <div>
+      <div class="info-card">
+        <span class="gothic">Почему всё началось</span>
+        Я много лет занимаюсь шитьём и лепкой из глины и очень люблю такие игрушки на сумку. Но обычно они продаются как сюрприз в закрытых коробках: не знаешь, попадётся ли тебе та, что ты хочешь. А здесь я сама придумываю дизайн — что добавить, какой характер, какие детали, — и точно знаю, что вещь будет качественной и именно такой, как задумано.
+        <br><br>
+        На создание одного стандартного обвеса уходит <b>два вечера</b>. Каждая игрушка — маленькая история, которую приятно носить с собой.
+      </div>
+
+      <div class="info-card">
+        <span class="gothic">Как это работает</span>
+        В этом и концепт: есть <b>стабильные авторские дизайны</b>, которые можно заказать в любой момент, — и есть <b>индивидуальная работа</b>. Пришлите мне свой эскиз или просто опишите словами, что хотите, — и я сделаю игрушку по вашему пожеланию.
+        <div class="facts">
+          <span class="fact">Авторские дизайны</span>
+          <span class="fact">По вашему эскизу</span>
+          <span class="fact">Сделано вручную</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= КАК НОСИТЬ ================= -->
+<section id="care" class="page">
+  <h2>Как носить</h2>
+  <p class="lead">Игрушка-обвес живёт на сумке, рюкзаке или кроссбоди. Вот несколько образов — листайте слайды.</p>
+
+  <div class="slideshow">
+    <div class="slides-track" id="slidesTrack">
+
+      <!-- Слайд 1 -->
+      <div class="slide">
+        <svg class="slide-art" viewBox="0 0 340 260" aria-hidden="true">
+          <defs>
+            <linearGradient id="bag1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3b1a5e"/><stop offset="1" stop-color="#6b2d7a"/>
+            </linearGradient>
+            <radialGradient id="glow1"><stop offset="0" stop-color="#d6336c" stop-opacity=".45"/><stop offset="1" stop-color="#d6336c" stop-opacity="0"/></radialGradient>
+            <linearGradient id="ch1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f0a3b8"/><stop offset="1" stop-color="#c24d7f"/>
+            </linearGradient>
+          </defs>
+          <circle cx="170" cy="130" r="125" fill="url(#glow1)"/>
+          <path d="M85 118 v-22 a45 40 0 0 1 90 0 v22" fill="none" stroke="#b9a6d9" stroke-width="6" stroke-linecap="round"/>
+          <rect x="58" y="118" width="140" height="120" rx="16" fill="url(#bag1)" stroke="rgba(255,255,255,.22)"/>
+          <circle cx="215" cy="120" r="6" fill="none" stroke="#e6d9fb" stroke-width="2"/>
+          <line x1="215" y1="126" x2="215" y2="150" stroke="#e6d9fb" stroke-width="2"/>
+          <circle cx="203" cy="160" r="8.5" fill="url(#ch1)"/>
+          <circle cx="227" cy="160" r="8.5" fill="url(#ch1)"/>
+          <circle cx="215" cy="178" r="22" fill="url(#ch1)"/>
+          <circle cx="207" cy="174" r="2.3" fill="#2a1245"/>
+          <circle cx="223" cy="174" r="2.3" fill="#2a1245"/>
+          <circle cx="52" cy="46" r="2" fill="#fff" opacity=".75"/>
+          <circle cx="292" cy="70" r="1.6" fill="#fff" opacity=".6"/>
+          <circle cx="300" cy="200" r="2.2" fill="#fff" opacity=".5"/>
+          <circle cx="40" cy="210" r="1.5" fill="#fff" opacity=".55"/>
+        </svg>
+        <h3>На шоппере</h3>
+        <p>Дуэт «Уголёк и Пушинка» на простом льняном шоппере — контраст нежного тканевого мешка и миниатюрной готики.</p>
+        <span class="slide-tag">Шоппер · лён</span>
+      </div>
+
+      <!-- Слайд 2 -->
+      <div class="slide">
+        <svg class="slide-art" viewBox="0 0 340 260" aria-hidden="true">
+          <defs>
+            <linearGradient id="bag2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#241040"/><stop offset="1" stop-color="#4a2070"/>
+            </linearGradient>
+            <radialGradient id="glow2"><stop offset="0" stop-color="#a63d8f" stop-opacity=".5"/><stop offset="1" stop-color="#a63d8f" stop-opacity="0"/></radialGradient>
+            <linearGradient id="ch2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#c9a3e0"/><stop offset="1" stop-color="#8a4db0"/>
+            </linearGradient>
+          </defs>
+          <circle cx="170" cy="130" r="125" fill="url(#glow2)"/>
+          <rect x="66" y="112" width="136" height="124" rx="34" fill="url(#bag2)" stroke="rgba(255,255,255,.22)"/>
+          <path d="M66 150 a68 40 0 0 1 136 0" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2"/>
+          <path d="M96 112 v-24 a18 18 0 0 1 22-8" fill="none" stroke="#b9a6d9" stroke-width="5" stroke-linecap="round"/>
+          <rect x="112" y="150" width="44" height="30" rx="8" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.28)"/>
+          <circle cx="222" cy="118" r="6" fill="none" stroke="#e6d9fb" stroke-width="2"/>
+          <line x1="222" y1="124" x2="222" y2="150" stroke="#e6d9fb" stroke-width="2"/>
+          <circle cx="210" cy="160" r="8.5" fill="url(#ch2)"/>
+          <circle cx="234" cy="160" r="8.5" fill="url(#ch2)"/>
+          <circle cx="222" cy="178" r="22" fill="url(#ch2)"/>
+          <circle cx="214" cy="174" r="2.3" fill="#2a1245"/>
+          <circle cx="230" cy="174" r="2.3" fill="#2a1245"/>
+          <circle cx="48" cy="70" r="2" fill="#fff" opacity=".7"/>
+          <circle cx="296" cy="60" r="1.6" fill="#fff" opacity=".6"/>
+          <circle cx="300" cy="210" r="2" fill="#fff" opacity=".5"/>
+        </svg>
+        <h3>На рюкзаке</h3>
+        <p>«Дымка и Зефирка» в мини-худи отлично смотрятся на городском рюкзаке: их видно издалека, а худи не даёт им замёрзнуть.</p>
+        <span class="slide-tag">Рюкзак · город</span>
+      </div>
+
+      <!-- Слайд 3 -->
+      <div class="slide">
+        <svg class="slide-art" viewBox="0 0 340 260" aria-hidden="true">
+          <defs>
+            <linearGradient id="bag3" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#4a0f1f"/><stop offset="1" stop-color="#8a1d3d"/>
+            </linearGradient>
+            <radialGradient id="glow3"><stop offset="0" stop-color="#d6336c" stop-opacity=".45"/><stop offset="1" stop-color="#d6336c" stop-opacity="0"/></radialGradient>
+            <linearGradient id="ch3" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f3c6d3"/><stop offset="1" stop-color="#c24d6a"/>
+            </linearGradient>
+          </defs>
+          <circle cx="170" cy="130" r="125" fill="url(#glow3)"/>
+          <path d="M40 96 q130 -60 260 30" fill="none" stroke="#b9a6d9" stroke-width="5" stroke-linecap="round"/>
+          <rect x="94" y="140" width="118" height="88" rx="14" fill="url(#bag3)" stroke="rgba(255,255,255,.22)"/>
+          <path d="M94 166 h118" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+          <circle cx="94" cy="150" r="4" fill="none" stroke="#e6d9fb" stroke-width="2"/>
+          <circle cx="226" cy="150" r="4" fill="none" stroke="#e6d9fb" stroke-width="2"/>
+          <circle cx="226" cy="156" r="6" fill="none" stroke="#e6d9fb" stroke-width="2"/>
+          <line x1="226" y1="162" x2="226" y2="182" stroke="#e6d9fb" stroke-width="2"/>
+          <circle cx="214" cy="190" r="8" fill="url(#ch3)"/>
+          <circle cx="238" cy="190" r="8" fill="url(#ch3)"/>
+          <circle cx="226" cy="206" r="20" fill="url(#ch3)"/>
+          <circle cx="219" cy="203" r="2.2" fill="#2a1245"/>
+          <circle cx="233" cy="203" r="2.2" fill="#2a1245"/>
+          <circle cx="60" cy="60" r="2" fill="#fff" opacity=".7"/>
+          <circle cx="288" cy="90" r="1.6" fill="#fff" opacity=".6"/>
+          <circle cx="60" cy="220" r="1.8" fill="#fff" opacity=".5"/>
+        </svg>
+        <h3>На кроссбоди</h3>
+        <p>Хмурый кролик «Гранат» на маленькой сумке через плечо — его рубиновые глаза ловят свет и работают как акцент образа.</p>
+        <span class="slide-tag">Кроссбоди · акцент</span>
+      </div>
+
+      <!-- Слайд 4 -->
+      <div class="slide">
+        <svg class="slide-art" viewBox="0 0 340 260" aria-hidden="true">
+          <defs>
+            <linearGradient id="bag4" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7a2a1f"/><stop offset="1" stop-color="#3b1a5e"/>
+            </linearGradient>
+            <radialGradient id="glow4"><stop offset="0" stop-color="#c24d7f" stop-opacity=".45"/><stop offset="1" stop-color="#c24d7f" stop-opacity="0"/></radialGradient>
+            <linearGradient id="ch4" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffd9c0"/><stop offset="1" stop-color="#c24d4d"/>
+            </linearGradient>
+          </defs>
+          <circle cx="170" cy="130" r="125" fill="url(#glow4)"/>
+          <path d="M80 150 q90 -46 180 0 q-90 60 -180 0z" fill="url(#bag4)" stroke="rgba(255,255,255,.22)"/>
+          <path d="M110 138 q60 -22 120 0" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2"/>
+          <path d="M80 150 q-30 40 -50 60" fill="none" stroke="#b9a6d9" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="248" cy="132" r="6" fill="none" stroke="#e6d9fb" stroke-width="2"/>
+          <line x1="248" y1="138" x2="248" y2="156" stroke="#e6d9fb" stroke-width="2"/>
+          <circle cx="237" cy="164" r="8" fill="url(#ch4)"/>
+          <circle cx="259" cy="164" r="8" fill="url(#ch4)"/>
+          <circle cx="248" cy="180" r="20" fill="url(#ch4)"/>
+          <path d="M238 172 l3 3 M258 172 l-3 3" stroke="#2a1245" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="50" cy="80" r="2" fill="#fff" opacity=".7"/>
+          <circle cx="296" cy="70" r="1.6" fill="#fff" opacity=".6"/>
+          <circle cx="292" cy="220" r="2" fill="#fff" opacity=".5"/>
+        </svg>
+        <h3>На поясной сумке</h3>
+        <p>«Марципан» с сердцем в шипах — маленький талисман для прогулок: цепляется за кольцо и всегда на виду.</p>
+        <span class="slide-tag">Поясная · прогулка</span>
+      </div>
+
+    </div>
+    <button class="slide-nav prev" id="prevSlide" aria-label="Назад">‹</button>
+    <button class="slide-nav next" id="nextSlide" aria-label="Вперёд">›</button>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <div class="two-col" style="margin-top:34px">
+    <div class="info-card">
+      <b>Крепление.</b> У каждой игрушки — прочный металлический карабин: цепляется за ручку сумки, кольцо рюкзака, молнию или шлёвку. Держится надёжно, снимается за секунду.
+    </div>
+    <div class="info-card">
+      <b>Уход.</b> Протирайте мягкой сухой или слегка влажной салфеткой, берегите от долгого прямого солнца и воды. Если игрушка запылилась — мягкая кисточка решит всё.
+    </div>
+  </div>
+</section>
+
+<!-- ================= ОТЗЫВЫ ================= -->
+<section id="reviews" class="page">
+  <h2>Отзывы</h2>
+  <p class="lead">Что пишут те, у кого «Ренаж» уже живёт на сумке.</p>
+
+  <div class="reviews-summary">
+    <div class="score">4.9 <small>/ 5</small></div>
+    <div class="meta">
+      <div class="stars">★★★★★</div>
+      <div>На основе 128 отзывов · 214 заказов</div>
+    </div>
+  </div>
+
+  <div class="review">
+    <div class="rev-head">
+      <span class="rev-name">Марина К.</span>
+      <span class="stars">★★★★★</span>
+      <span class="rev-prod">«Уголёк и Пушинка» · 7 000 ₽</span>
+      <span class="rev-date">12 марта 2025</span>
+    </div>
+    <div class="rev-text">Заказывала дуэт в подарок младшей сестре — она в восторге! Игрушки маленькие, но детализация потрясающая: у демона настоящие кожистые крылышки, у ангелочка нимб из бисера. Упаковка — отдельный вид искусства, распаковывать было так же приятно, как и получить сам заказ.</div>
+    <div class="rev-more">Покупка подтверждена · доставка СДЭК</div>
+  </div>
+
+  <div class="review">
+    <div class="rev-head">
+      <span class="rev-name">Алина С.</span>
+      <span class="stars">★★★★★</span>
+      <span class="rev-prod">«Гранат» · 3 500 ₽</span>
+      <span class="rev-date">28 февраля 2025</span>
+    </div>
+    <div class="rev-text">Хмурый кролик покорил меня с первого взгляда. Глаза правда как рубины — на свету переливаются. За 3 500 ₽ я честно не ожидала такой аккуратности: все швы ровные, ничего не торчит. Висит на кроссбоди, уже месяц — как новый.</div>
+    <div class="rev-more">Покупка подтверждена · доставка Почта России</div>
+  </div>
+
+  <div class="review">
+    <div class="rev-head">
+      <span class="rev-name">Дарья П.</span>
+      <span class="stars">★★★★★</span>
+      <span class="rev-prod">«Лунное трио» · 10 500 ₽</span>
+      <span class="rev-date">3 февраля 2025</span>
+    </div>
+    <div class="rev-text">Брала трио на рюкзак — теперь все одногруппники спрашивают, где взять такое же. Малина, Бубльгум и Мята такие крошечные и разные, что их хочется рассматривать бесконечно. 10 500 ₽ за три штуки ручной работы — честно, недорого.</div>
+    <div class="rev-more">Покупка подтверждена · доставка СДЭК</div>
+  </div>
+
+  <div class="review">
+    <div class="rev-head">
+      <span class="rev-name">Ксения В.</span>
+      <span class="stars">★★★★★</span>
+      <span class="rev-prod">«Марципан» · 3 500 ₽</span>
+      <span class="rev-date">19 января 2025</span>
+    </div>
+    <div class="rev-text">Пришла с идеей — ушла с игрушкой мечты. Арина очень внимательно отнеслась к деталям, показала фото на этапе лепки и потом перед отправкой. Сердце в шипах получилось именно таким, как я представляла. Спасибо!</div>
+    <div class="rev-more">Покупка подтверждена · самовывоз в Москве</div>
+  </div>
+
+  <div class="review">
+    <div class="rev-head">
+      <span class="rev-name">Ольга М.</span>
+      <span class="stars">★★★★★</span>
+      <span class="rev-prod">«Дымка и Зефирка» · 7 000 ₽</span>
+      <span class="rev-date">11 января 2025</span>
+    </div>
+    <div class="rev-text">Котики в худи — это что-то невероятное! Худи снимаются, капюшончики двигаются — я не ожидала, что игрушка будет настолько интерактивной. Дочь (7 лет) теперь просит свою, придём ещё за «Лунным трио».</div>
+    <div class="rev-more">Покупка подтверждена · доставка СДЭК</div>
+  </div>
+
+  <div class="review">
+    <div class="rev-head">
+      <span class="rev-name">Настя Р.</span>
+      <span class="stars">★★★★★</span>
+      <span class="rev-prod">«Полночь и Туман» · 7 000 ₽</span>
+      <span class="rev-date">27 декабря 2024</span>
+    </div>
+    <div class="rev-text">Подарила себе на Новый год — лучший подарок за год. Чёрный кот Полночь с глазами как лунный камень, а пятнистый Туман будто всё время молчит и улыбается. Упаковано в красивую коробочку с лентой, внутри открытка от Арины.</div>
+    <div class="rev-more">Покупка подтверждена · доставка Почта России</div>
+  </div>
+
+  <div class="review">
+    <div class="rev-head">
+      <span class="rev-name">Екатерина Л.</span>
+      <span class="stars">★★★★★</span>
+      <span class="rev-prod">Индивидуальный заказ · 4 200 ₽</span>
+      <span class="rev-date">15 декабря 2024</span>
+    </div>
+    <div class="rev-text">Отправила Арине рисунок от руки и попросила повторить по нему игрушку. Результат превзошёл ожидания: всё, что было на каракулях, ожило. Это правда «сделаю по вашему эскизу» — не просто слова. Срок — около двух недель, как и обещали.</div>
+    <div class="rev-more">Покупка подтверждена · индивидуальный дизайн</div>
+  </div>
+
+  <div class="review">
+    <div class="rev-head">
+      <span class="rev-name">Вика Т.</span>
+      <span class="stars">★★★★★</span>
+      <span class="rev-prod">«Уголёк и Пушинка» · 7 000 ₽</span>
+      <span class="rev-date">2 декабря 2024</span>
+    </div>
+    <div class="rev-text">Второй заказ у «Ренаж», и снова идеально. Первый дуэт живёт на сумке уже год — ничего не отклеилось, не стёрлось. Заказала второй в подарок подруге, она тоже в восторге. Качество стабильное, это главное.</div>
+    <div class="rev-more">Покупка подтверждена · доставка СДЭК</div>
+  </div>
+
+  <div class="review">
+    <div class="rev-head">
+      <span class="rev-name">Полина Ж.</span>
+      <span class="stars">★★★★★</span>
+      <span class="rev-prod">«Лунное трио» · 10 500 ₽</span>
+      <span class="rev-date">18 ноября 2024</span>
+    </div>
+    <div class="rev-text">Мышата такие крошечные и аккуратные, что не верится, что это ручная лепка. Висят на рюкзаке, все оборачиваются. Отдельное спасибо за то, что можно было оплатить после фото готовой работы — спокойнее так.</div>
+    <div class="rev-more">Покупка подтверждена · доставка Почта России</div>
+  </div>
+
+  <div class="review">
+    <div class="rev-head">
+      <span class="rev-name">Софья А.</span>
+      <span class="stars">★★★★★</span>
+      <span class="rev-prod">«Дымка и Зефирка» · 7 000 ₽</span>
+      <span class="rev-date">5 ноября 2024</span>
+    </div>
+    <div class="rev-text">Сделали примерно за две недели, как и говорили. Пришло в идеальной упаковке, с ленточкой и наклейкой. Котики-сони очень милые, но при этом с характером — видно, что автор вкладывается. Буду заказывать ещё.</div>
+    <div class="rev-more">Покупка подтверждена · доставка СДЭК</div>
+  </div>
+
+  <div class="review">
+    <div class="rev-head">
+      <span class="rev-name">Ирина Н.</span>
+      <span class="stars">★★★★☆</span>
+      <span class="rev-prod">«Гранат» · 3 500 ₽</span>
+      <span class="rev-date">22 октября 2024</span>
+    </div>
+    <div class="rev-text">Игрушка чудесная, кролик даже хмурится по-доброму. Единственное — ждала чуть дольше, чем планировала: была очередь. Но Арина держала в курсе на каждом этапе, за это спасибо. Заказывать стоит заранее, особенно перед праздниками.</div>
+    <div class="rev-more">Покупка подтверждена · доставка Почта России</div>
+  </div>
+
+  <div class="review">
+    <div class="rev-head">
+      <span class="rev-name">Лиза Г.</span>
+      <span class="stars">★★★★★</span>
+      <span class="rev-prod">Индивидуальный заказ · 5 000 ₽</span>
+      <span class="rev-date">9 октября 2024</span>
+    </div>
+    <div class="rev-text">Прислала описание словами: «хочу чёрного кота в ведьминской шляпе с маленькой метлой». Получила ровно это, только в сто раз лучше. Арина предложила добавить звёздочки на шляпу — и это стало моей любимой деталью. Спасибо за смелость и вкус!</div>
+    <div class="rev-more">Покупка подтверждена · индивидуальный дизайн</div>
+  </div>
+
+  <div class="review">
+    <div class="rev-head">
+      <span class="rev-name">Анна Ш.</span>
+      <span class="stars">★★★★★</span>
+      <span class="rev-prod">«Полночь и Туман» · 7 000 ₽</span>
+      <span class="rev-date">24 сентября 2024</span>
+    </div>
+    <div class="rev-text">Заказывала в подарок коллеге на день рождения. Очень понравилось, что можно было обсудить всё в Telegram, посмотреть фото до отправки и выбрать дату доставки. Подарок произвёл фурор в офисе. Спасибо!</div>
+    <div class="rev-more">Покупка подтверждена · доставка СДЭК</div>
+  </div>
+</section>
+
+<!-- ================= КОНТАКТЫ ================= -->
+<section id="contacts" class="page">
+  <h2>Контакты</h2>
+  <p class="lead">Напишите — обсудим идею, сроки и доставку. Отвечаю лично.</p>
+
+  <div class="two-col">
+    <div>
+      <ul class="contact-list">
+        <li><b>Телефон:</b> <a href="tel:+79028765317">8 902 876 53 17</a></li>
+        <li><b>E-mail:</b> <a href="mailto:arina_haitani@mail.ru">arina_haitani@mail.ru</a></li>
+        <li><b>Telegram:</b> <a href="https://t.me/renage_official" target="_blank" rel="noopener">@renage_official</a></li>
+        <li><b>Часы для связи:</b> ежедневно с 12:00 до 22:00</li>
+        <li><b>Доставка:</b> СДЭК и Почта России по всей России</li>
+        <li><b>Магазина нет:</b> всё общение и заказы — онлайн, игрушки отправляются из мастерской</li>
+      </ul>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="https://t.me/renage_official" target="_blank" rel="noopener">Написать в Telegram</a>
+        <a class="btn btn-ghost" href="mailto:arina_haitani@mail.ru" style="margin-left:0">Написать на почту</a>
+      </div>
+    </div>
+
+    <div style="text-align:center">
+      <div class="qr-box">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=10&color=150826&bgcolor=ffffff&data=https%3A%2F%2Ft.me%2Frenage_official"
+             alt="QR-код Telegram-канала «Ренаж»" width="200" height="200">
+        <p>Наведи камеру телефона — и попадёшь в Telegram-канал «Ренаж»</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-card" style="margin-top:26px">
+    <b>Как заказать.</b> Выберите игрушку в каталоге или опишите свою идею в Telegram. Я подтвержу сроки, покажу фото работы до отправки, а после — отправлю СДЭКом или Почтой России. Оплата после согласования заказа.
+  </div>
+</section>
+
+<footer>
+  <div class="gothic">Ренаж</div>
+  <div>Авторские игрушки-обесы на сумки · сделано вручную с любовью</div>
+  <div>© 2025 Ренаж · Telegram: @renage_official</div>
+</footer>
+
+<!-- ===== КОРЗИНА ===== -->
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="cartDrawer">
+  <h3>Корзина <button class="close-x" data-close="cartDrawer">×</button></h3>
+  <div class="drawer-items" id="cartItems"></div>
+  <div class="drawer-total"><span>Итого</span><span id="cartTotal">0 ₽</span></div>
+  <button class="checkout" id="checkoutBtn">Оформить заказ</button>
+  <div class="drawer-note">Оформление — через Telegram или e-mail. После заявки я свяжусь с вами, чтобы уточнить детали и доставку.</div>
+</aside>
+
+<!-- ===== ИЗБРАННОЕ ===== -->
+<aside class="drawer" id="favDrawer">
+  <h3>Понравившиеся <button class="close-x" data-close="favDrawer">×</button></h3>
+  <div class="drawer-items" id="favItems"></div>
+</aside>
+
+<!-- ===== МОДАЛКА ТОВАРА ===== -->
+<div class="product-modal" id="productModal">
+  <div class="pm-card">
+    <button class="pm-close" id="pmClose">×</button>
+    <div class="pm-art" id="pmArt">
+      <span class="big-letter" id="pmLetter">У</span>
+      <button class="zoom-btn" id="pmZoom">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="11" y1="8" x2="11" y2="14"/></svg>
+        Увеличить
+      </button>
+    </div>
+    <div class="pm-info">
+      <h3 id="pmName">—</h3>
+      <div class="pm-who" id="pmWho">—</div>
+      <div class="pm-price" id="pmPrice">—</div>
+      <p class="pm-desc" id="pmDesc">—</p>
+      <ul class="pm-specs" id="pmSpecs"></ul>
+      <div class="pm-actions">
+        <button class="add-cart" id="pmAdd">В корзину</button>
+        <button class="heart-btn" id="pmFav" title="В понравившиеся">
+          <svg viewBox="0 0 24 24"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 7 5.6 4.9 8.2 4.9c1.6 0 3 .8 3.8 2 .8-1.2 2.2-2 3.8-2 2.6 0 4.7 2.1 4.7 4.7 0 3.7-3.5 6.9-8.5 10.9z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ЛАЙТБОКС ===== -->
+<div class="lightbox" id="lightbox">
+  <div class="lb-art" id="lbArt"><span id="lbLetter">У</span></div>
+  <div class="lb-hint">Нажмите в любом месте, чтобы закрыть</div>
+</div>
+
+<script>
+/* ================= ДАННЫЕ ТОВАРОВ ================= */
+const PRODUCTS = [
+  {
+    id:'ugolek', letter:'У',
+    name:'Уголёк и Пушинка',
+    who:'демон с крылышками и ангелочек',
+    price:7000, label:'дуэт',
+    grad:'linear-gradient(135deg,#6a1b3d,#c24d7f 55%,#f0a3b8)',
+    desc:'Дуэт, в котором тьма и свет держатся за руки. Уголёк — маленький рогатый демон с кожистыми крылышками и озорной ухмылкой, Пушинка — нежный ангелочек с облачными крыльями и нимбом из бисера. Вместе они выглядят как маленькая история о том, что противоположности притягиваются.',
+    specs:[
+      ['Состав','дуэт: демон + ангелочек'],
+      ['Высота','8–9 см'],
+      ['Материалы','полимерная глина, текстиль, бисер, металлическая фурнитура'],
+      ['Крепление','карабин на сумку или рюкзак'],
+      ['Изготовление','2 вечера'],
+      ['Упаковка','подарочная коробочка с лентой']
+    ]
+  },
+  {
+    id:'polnoch', letter:'П',
+    name:'Полночь и Туман',
+    who:'чёрный кот и пятнистый молчун',
+    price:7000, label:'дуэт',
+    grad:'linear-gradient(135deg,#141024,#3b2a5e 55%,#6a5a9e)',
+    desc:'Чёрный кот Полночь с глазами цвета лунного камня и его молчаливый пятнистый спутник Туман. Парочка для тех, кто любит загадочное: днём они просто милые, а вечером будто оживают. Отличный выбор для тёмных образов и рюкзаков с характером.',
+    specs:[
+      ['Состав','дуэт: кот + пятнистый спутник'],
+      ['Высота','7–9 см'],
+      ['Материалы','полимерная глина, акрил, текстиль, фурнитура'],
+      ['Крепление','карабин на сумку или рюкзак'],
+      ['Изготовление','2 вечера'],
+      ['Упаковка','подарочная коробочка с лентой']
+    ]
+  },
+  {
+    id:'dymka', letter:'Д',
+    name:'Дымка и Зефирка',
+    who:'котики-сони в худи',
+    price:7000, label:'дуэт',
+    grad:'linear-gradient(135deg,#4a2070,#8a4db0 55%,#d6a3e0)',
+    desc:'Два котика-сони в уютных миниатюрных худи. Капюшоны можно приспустить, а можно натянуть по самые ушки — настроение игрушки меняется вместе с вашим. Самая тёплая и «обнимательная» парочка в коллекции.',
+    specs:[
+      ['Состав','дуэт: два котика в худи'],
+      ['Высота','7–8 см'],
+      ['Материалы','полимерная глина, трикотаж, фурнитура'],
+      ['Крепление','карабин на сумку или рюкзак'],
+      ['Изготовление','2 вечера'],
+      ['Упаковка','подарочная коробочка с лентой']
+    ]
+  },
+  {
+    id:'marcipan', letter:'М',
+    name:'Марципан',
+    who:'малыш с сердцем в шипах',
+    price:3500, label:'',
+    grad:'linear-gradient(135deg,#7a2a1f,#c24d4d 55%,#f0b3a3)',
+    desc:'Малыш Марципан бережно держит сердце, оплетённое шипами. Сладкий снаружи, колючий внутри — как и положено настоящему марципану с характером. Маленький талисман для тех, кто любит нежность с щепоткой дерзости.',
+    specs:[
+      ['Состав','одиночная игрушка'],
+      ['Высота','6–7 см'],
+      ['Материалы','полимерная глина, акрил, фурнитура'],
+      ['Крепление','карабин на сумку, рюкзак или поясную сумку'],
+      ['Изготовление','1–2 вечера'],
+      ['Упаковка','подарочная коробочка с лентой']
+    ]
+  },
+  {
+    id:'lunnoe', letter:'Л',
+    name:'Лунное трио',
+    who:'мышата Малина, Бубльгум и Мята',
+    price:10500, label:'трио',
+    grad:'linear-gradient(135deg,#1b2a4a,#3d5a8a 55%,#a3c4e0)',
+    desc:'Три мышонка — Малина, Бубльгум и Мята — как три настроения одной ночи. Малина сладкая и яркая, Бубльгум шумный и озорной, Мята тихая и прохладная. Втроём они собираются в маленькое созвездие, которое удобно носить с собой.',
+    specs:[
+      ['Состав','трио: три мышонка'],
+      ['Высота','5–7 см каждый'],
+      ['Материалы','полимерная глина, текстиль, бисер, фурнитура'],
+      ['Крепление','три отдельных карабина'],
+      ['Изготовление','3–4 вечера'],
+      ['Упаковка','большая подарочная коробка']
+    ]
+  },
+  {
+    id:'granat', letter:'Г',
+    name:'Гранат',
+    who:'хмурый кролик с рубиновыми глазами',
+    price:3500, label:'',
+    grad:'linear-gradient(135deg,#4a0f1f,#8a1d3d 55%,#c24d6a)',
+    desc:'Хмурый кролик Гранат с глазами-рубинами. Смотрит так, будто знает что-то важное, но не расскажет. Идеальный акцент для кроссбоди и маленьких сумок: притягивает взгляды и держит образ.',
+    specs:[
+      ['Состав','одиночная игрушка'],
+      ['Высота','6–7 см'],
+      ['Материалы','полимерная глина, акрил, фурнитура'],
+      ['Крепление','карабин на сумку, рюкзак или кроссбоди'],
+      ['Изготовление','1–2 вечера'],
+      ['Упаковка','подарочная коробочка с лентой']
+    ]
+  }
+];
+
+/* ================= СОСТОЯНИЕ ================= */
+let cart = [];
+let favs = [];
+let currentPage = 'home';
+let activeProductId = null;
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const fmt = n => n.toLocaleString('ru-RU') + ' ₽';
+const getP = id => PRODUCTS.find(p => p.id === id);
+
+/* ================= ЗВЁЗДЫ ================= */
+(function makeSky(){
+  const sky = $('#sky');
+  for(let i = 0; i < 150; i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    const sz = (Math.random() * 2.2 + 0.8).toFixed(1);
+    s.style.width = sz + 'px';
+    s.style.height = sz + 'px';
+    s.style.left = (Math.random() * 100).toFixed(2) + '%';
+    s.style.top = (Math.random() * 100).toFixed(2) + '%';
+    s.style.setProperty('--d', (2 + Math.random() * 4).toFixed(1) + 's');
+    s.style.animationDelay = (Math.random() * 4).toFixed(1) + 's';
+    sky.appendChild(s);
+  }
+  // пара созвездий
+  const constellations = [
+    {top:'8%', left:'4%', pts:[[0,40],[40,10],[80,32],[120,14],[150,48]]},
+    {top:'58%', right:'3%', pts:[[0,20],[35,45],[75,20],[110,52],[150,26]]}
+  ];
+  constellations.forEach(c => {
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('class', 'constellation');
+    svg.setAttribute('viewBox', '0 0 160 70');
+    svg.setAttribute('width', '180');
+    svg.setAttribute('height', '80');
+    if(c.top) svg.style.top = c.top;
+    if(c.left) svg.style.left = c.left;
+    if(c.right) svg.style.right = c.right;
+    let d = 'M' + c.pts.map(p => p.join(' ')).join(' L ');
+    const path = document.createElementNS(svgNS, 'path');
+    path.setAttribute('d', d);
+    svg.appendChild(path);
+    c.pts.forEach(p => {
+      const circ = document.createElementNS(svgNS, 'circle');
+      circ.setAttribute('cx', p[0]); circ.setAttribute('cy', p[1]); circ.setAttribute('r', '1.8');
+      svg.appendChild(circ);
+    });
+    sky.appendChild(svg);
+  });
+})();
+
+/* ================= РЕНДЕР КАРТОЧЕК ================= */
+function productCard(p){
+  const inFav = favs.includes(p.id);
+  return `
+  <article class="product" data-id="${p.id}">
+    <div class="ph">
+      <div class="stub" style="background:${p.grad}">
+        <span class="stub-letter">${p.letter}</span>
+        <span class="stub-tag">Ренаж</span>
+      </div>
+    </div>
+    <div class="body">
+      <h3>${p.name}</h3>
+      <div class="who">${p.who}</div>
+      <div class="price">${fmt(p.price)}${p.label ? '<small>' + p.label + '</small>' : ''}</div>
+      <div class="mini-actions">
+        <button class="add-cart" data-add="${p.id}">В корзину</button>
+        <button class="heart-btn ${inFav ? 'active' : ''}" data-fav="${p.id}" title="В понравившиеся">
+          <svg viewBox="0 0 24 24"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 7 5.6 4.9 8.2 4.9c1.6 0 3 .8 3.8 2 .8-1.2 2.2-2 3.8-2 2.6 0 4.7 2.1 4.7 4.7 0 3.7-3.5 6.9-8.5 10.9z"/></svg>
+        </button>
+        <button class="eye-btn" data-open="${p.id}" title="Подробнее">
+          <svg viewBox="0 0 24 24"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>
+        </button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderPopular(){
+  $('#popularGrid').innerHTML = PRODUCTS.slice(0, 3).map(productCard).join('');
+}
+
+function renderCatalog(query = ''){
+  const q = query.trim().toLowerCase();
+  const list = q
+    ? PRODUCTS.filter(p =>
+        (p.name + ' ' + p.who + ' ' + p.desc + ' ' + (p.label || '')).toLowerCase().includes(q))
+    : PRODUCTS;
+  $('#catalogGrid').innerHTML = list.map(productCard).join('');
+  $('#noResults').classList.toggle('show', list.length === 0);
+}
+
+/* ================= КОРЗИНА / ИЗБРАННОЕ ================= */
+function addToCart(id){
+  cart.push(id);
+  renderCart();
+  updateBadges();
+  openDrawer('cartDrawer');
+}
+
+function removeFromCart(index){
+  cart.splice(index, 1);
+  renderCart();
+  updateBadges();
+}
+
+function toggleFav(id){
+  const i = favs.indexOf(id);
+  if(i === -1) favs.push(id); else favs.splice(i, 1);
+  renderFavs();
+  updateBadges();
+  $$(`[data-fav="${id}"]`).forEach(b => b.classList.toggle('active', favs.includes(id)));
+  if(activeProductId === id) $('#pmFav').classList.toggle('active', favs.includes(id));
+}
+
+function renderCart(){
+  const box = $('#cartItems');
+  if(!cart.length){
+    box.innerHTML = '<div class="drawer-empty">Пока пусто ✦<br>Загляните в каталог — там живут обесы.</div>';
+  } else {
+    box.innerHTML = cart.map((id, i) => {
+      const p = getP(id);
+      return `
+      <div class="d-item">
+        <div class="thumb" style="background:${p.grad}">${p.letter}</div>
+        <div>
+          <div class="t-name">${p.name}</div>
+          <div class="t-price">${fmt(p.price)}${p.label ? ' · ' + p.label : ''}</div>
+        </div>
+        <div class="t-acts">
+          <button class="rm" data-remove="${i}" title="Убрать">×</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  const total = cart.reduce((s, id) => s + getP(id).price, 0);
+  $('#cartTotal').textContent = fmt(total);
+}
+
+function renderFavs(){
+  const box = $('#favItems');
+  if(!favs.length){
+    box.innerHTML = '<div class="drawer-empty">Пока никого ✦<br>Нажмите ♥ на карточке, чтобы сохранить игрушку.</div>';
+    return;
+  }
+  box.innerHTML = favs.map(id => {
+    const p = getP(id);
+    return `
+    <div class="d-item">
+      <div class="thumb" style="background:${p.grad}">${p.letter}</div>
+      <div>
+        <div class="t-name">${p.name}</div>
+        <div class="t-price">${fmt(p.price)}</div>
+      </div>
+      <div class="t-acts">
+        <button class="to-cart" data-add="${p.id}">В корзину</button>
+        <button class="rm" data-fav="${p.id}" title="Убрать">×</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function updateBadges(){
+  const c = $('#cartCount');
+  c.textContent = cart.length;
+  c.classList.toggle('show', cart.length > 0);
+  const f = $('#favCount');
+  f.textContent = favs.length;
+  f.classList.toggle('show', favs.length > 0);
+}
+
+/* ================= МОДАЛКА ТОВАРА ================= */
+function openProduct(id){
+  const p = getP(id);
+  if(!p) return;
+  activeProductId = id;
+
+  $('#pmName').textContent = p.name;
+  $('#pmWho').textContent = p.who;
+  $('#pmPrice').innerHTML = fmt(p.price) + (p.label ? '<small>' + p.label + '</small>' : '');
+  $('#pmDesc').textContent = p.desc;
+  $('#pmSpecs').innerHTML = p.specs
+    .map(([k, v]) => `<li><b>${k}</b><span>${v}</span></li>`).join('');
+
+  const art = $('#pmArt');
+  art.style.background = p.grad;
+  art.style.borderRadius = '';
+  $('#pmLetter').textContent = p.letter;
+
+  $('#pmFav').classList.toggle('active', favs.includes(id));
+  $('#productModal').classList.add('open');
+  document.body.classList.add('locked');
+}
+
+function closeProduct(){
+  $('#productModal').classList.remove('open');
+  document.body.classList.remove('locked');
+  activeProductId = null;
+}
+
+function openLightbox(){
+  if(!activeProductId) return;
+  const p = getP(activeProductId);
+  $('#lbArt').style.background = p.grad;
+  $('#lbLetter').textContent = p.letter;
+  $('#lightbox').classList.add('open');
+}
+
+/* ================= ПАНЕЛИ ================= */
+function openDrawer(id){
+  $$('.drawer').forEach(d => d.classList.remove('open'));
+  $('#' + id).classList.add('open');
+  $('#overlay').classList.add('show');
+}
+function closeDrawers(){
+  $$('.drawer').forEach(d => d.classList.remove('open'));
+  $('#overlay').classList.remove('show');
+}
+
+/* ================= НАВИГАЦИЯ ================= */
+const PAGES = ['home', 'catalog', 'about', 'care', 'reviews', 'contacts'];
+function showPage(id){
+  PAGES.forEach(p => {
+    const el = document.getElementById(p);
+    if(!el) return;
+    if(p === 'home'){
+      el.style.display = (id === 'home') ? 'block' : 'none';
+    } else {
+      el.classList.toggle('visible', p === id);
+    }
+  });
+  currentPage = id;
+  $$('#mainNav a').forEach(a => a.classList.toggle('active', a.dataset.nav === id));
+  closeDrawers();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+/* ================= ОБРАБОТЧИКИ ================= */
+document.addEventListener('click', e => {
+  // навигация
+  const navLink = e.target.closest('[data-nav]');
+  if(navLink){
+    e.preventDefault();
+    showPage(navLink.dataset.nav);
+    return;
+  }
+  // закрыть панель
+  const closer = e.target.closest('[data-close]');
+  if(closer){ closeDrawers(); return; }
+  // удалить из корзины
+  const rm = e.target.closest('[data-remove]');
+  if(rm){ removeFromCart(+rm.dataset.remove); return; }
+  // в корзину
+  const add = e.target.closest('[data-add]');
+  if(add){ addToCart(add.dataset.add); return; }
+  // избранное
+  const fav = e.target.closest('[data-fav]');
+  if(fav){ toggleFav(fav.dataset.fav); return; }
+  // открыть карточку кнопкой-глазом
+  const openBtn = e.target.closest('[data-open]');
+  if(openBtn){ openProduct(openBtn.dataset.open); return; }
+  // клик по самой карточке
+  const card = e.target.closest('.product');
+  if(card){ openProduct(card.dataset.id); return; }
+});
+
+/* кнопки шапки */
+$('#cartBtn').addEventListener('click', () => openDrawer('cartDrawer'));
+$('#favBtn').addEventListener('click', () => openDrawer('favDrawer'));
+$('#overlay').addEventListener('click', closeDrawers);
+
+$('#searchBtn').addEventListener('click', () => {
+  const bar = $('#searchWrap');
+  bar.classList.toggle('open');
+  if(bar.classList.contains('open')) $('#searchInput').focus();
+});
+
+$('#searchInput').addEventListener('input', e => {
+  const q = e.target.value;
+  if(currentPage !== 'catalog' && q.trim()) showPage('catalog');
+  renderCatalog(q);
+});
+
+/* модалка */
+$('#pmClose').addEventListener('click', closeProduct);
+$('#productModal').addEventListener('click', e => {
+  if(e.target.id === 'productModal') closeProduct();
+});
+$('#pmAdd').addEventListener('click', () => {
+  if(activeProductId){ addToCart(activeProductId); closeProduct(); }
+});
+$('#pmFav').addEventListener('click', () => {
+  if(activeProductId) toggleFav(activeProductId);
+});
+$('#pmZoom').addEventListener('click', openLightbox);
+
+/* лайтбокс */
+$('#lightbox').addEventListener('click', () => $('#lightbox').classList.remove('open'));
+
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    $('#lightbox').classList.remove('open');
+    closeProduct();
+    closeDrawers();
+  }
+});
+
+/* оформление заказа */
+$('#checkoutBtn').addEventListener('click', () => {
+  if(!cart.length) return;
+  const total = cart.reduce((s, id) => s + getP(id).price, 0);
+  alert(
+    'Заявка сформирована ✦\n\n' +
+    'Сумма: ' + fmt(total) + '\n\n' +
+    'Чтобы подтвердить заказ, напишите в Telegram: @renage_official\n' +
+    'или на почту: arina_haitani@mail.ru\n\n' +
+    'Часы связи: 12:00–22:00. Доставка СДЭК и Почта России.'
+  );
+  cart = [];
+  renderCart();
+  updateBadges();
+  closeDrawers();
+});
+
+/* ================= СЛАЙД-ШОУ ================= */
+(function initSlides(){
+  const track = $('#slidesTrack');
+  const dotsBox = $('#dots');
+  const count = track.children.length;
+  let idx = 0, timer;
+
+  for(let i = 0; i < count; i++){
+    const b = document.createElement('button');
+    b.className = 'dot' + (i === 0 ? ' active' : '');
+    b.setAttribute('aria-label', 'Слайд ' + (i + 1));
+    b.addEventListener('click', () => { go(i); restart(); });
+    dotsBox.appendChild(b);
+  }
+
+  function go(i){
+    idx = (i + count) % count;
+    track.style.transform = `translateX(-${idx * 100}%)`;
+    [...dotsBox.children].forEach((d, k) => d.classList.toggle('active', k === idx));
+  }
+  function restart(){
+    clearInterval(timer);
+    timer = setInterval(() => go(idx + 1), 6000);
+  }
+
+  $('#nextSlide').addEventListener('click', () => { go(idx + 1); restart(); });
+  $('#prevSlide').addEventListener('click', () => { go(idx - 1); restart(); });
+
+  // свайп на мобильных
+  let startX = null;
+  track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, {passive:true});
+  track.addEventListener('touchend', e => {
+    if(startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if(Math.abs(dx) > 45){ go(dx < 0 ? idx + 1 : idx - 1); restart(); }
+    startX = null;
+  }, {passive:true});
+
+  restart();
+})();
+
+/* ================= СТАРТ ================= */
+renderPopular();
+renderCatalog();
+renderCart();
+renderFavs();
+updateBadges();
+</script>
+</body>
+</html>
