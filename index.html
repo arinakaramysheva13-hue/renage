@@ -146,25 +146,9 @@
     cursor:pointer;
   }
   .product:hover{transform:translateY(-5px);box-shadow:0 12px 34px rgba(0,0,0,.45);border-color:rgba(214,51,108,.5)}
-  .product .ph{height:210px;display:flex;align-items:center;justify-content:center;position:relative;padding:14px}
-  .product .ph .stub{
-    width:100%;height:100%;border-radius:14px;position:relative;overflow:hidden;
-    display:flex;align-items:center;justify-content:center;
-  }
-  .stub::before{
-    content:"";position:absolute;inset:0;
-    background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.28),transparent 55%),
-               radial-gradient(circle at 80% 85%,rgba(0,0,0,.35),transparent 60%);
-  }
-  .stub-letter{
-    font-family:'UnifrakturMaguntia','Old English Text MT',serif;
-    font-size:72px;line-height:1;color:rgba(255,255,255,.9);
-    text-shadow:0 4px 22px rgba(0,0,0,.45);position:relative;z-index:1;
-  }
-  .stub-tag{
-    position:absolute;bottom:10px;left:0;right:0;text-align:center;
-    font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.8);z-index:1;
-  }
+  .product .ph{height:210px;position:relative;overflow:hidden}
+  .ph-img{width:100%;height:100%;object-fit:cover;display:block;transition:.3s}
+  .product:hover .ph-img{transform:scale(1.05)}
   .product .body{padding:16px;display:flex;flex-direction:column;flex:1}
   .product h3{font-size:16px;margin-bottom:3px}
   .product .who{color:var(--muted);font-size:12.5px;margin-bottom:10px;line-height:1.4;flex:1}
@@ -200,9 +184,8 @@
   .drawer-items{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
   .drawer-empty{color:var(--muted);text-align:center;margin-top:40px;font-size:15px;line-height:1.6}
   .d-item{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.05);border-radius:12px;padding:10px}
-  .d-item .thumb{width:52px;height:52px;border-radius:8px;flex-shrink:0;
-    display:flex;align-items:center;justify-content:center;
-    font-family:'UnifrakturMaguntia',serif;font-size:24px;color:rgba(255,255,255,.9)}
+  .d-item .thumb{width:52px;height:52px;border-radius:8px;flex-shrink:0;overflow:hidden}
+  .d-item .thumb img{width:100%;height:100%;object-fit:cover;display:block}
   .d-item .t-name{font-size:14px}
   .d-item .t-price{color:var(--accent);font-weight:700;font-size:13px;margin-top:2px}
   .d-item .t-acts{margin-left:auto;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
@@ -234,19 +217,9 @@
     box-shadow:0 30px 80px rgba(0,0,0,.6);
   }
   .pm-art{
-    position:relative;min-height:340px;display:flex;align-items:center;justify-content:center;
-    overflow:hidden;border-radius:22px 0 0 22px;
+    position:relative;min-height:340px;overflow:hidden;border-radius:22px 0 0 22px;
   }
-  .pm-art::before{
-    content:"";position:absolute;inset:0;
-    background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.3),transparent 55%),
-               radial-gradient(circle at 80% 85%,rgba(0,0,0,.4),transparent 60%);
-  }
-  .pm-art .big-letter{
-    font-family:'UnifrakturMaguntia','Old English Text MT',serif;
-    font-size:140px;color:rgba(255,255,255,.92);
-    text-shadow:0 6px 40px rgba(0,0,0,.5);position:relative;z-index:1;
-  }
+  .pm-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .zoom-btn{
     position:absolute;bottom:16px;right:16px;z-index:2;
     display:flex;align-items:center;gap:8px;
@@ -289,19 +262,11 @@
   .lightbox.open{display:flex;animation:fadeIn .2s ease}
   .lb-art{
     width:min(620px,92vw);height:min(620px,80vh);border-radius:20px;
-    display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+    position:relative;overflow:hidden;
     border:1px solid rgba(255,255,255,.22);
     box-shadow:0 0 90px rgba(214,51,108,.35);
   }
-  .lb-art::before{
-    content:"";position:absolute;inset:0;
-    background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.3),transparent 55%),
-               radial-gradient(circle at 80% 85%,rgba(0,0,0,.4),transparent 60%);
-  }
-  .lb-art span{
-    font-family:'UnifrakturMaguntia','Old English Text MT',serif;
-    font-size:180px;color:rgba(255,255,255,.92);text-shadow:0 8px 50px rgba(0,0,0,.55);position:relative;z-index:1;
-  }
+  .lb-img{width:100%;height:100%;object-fit:contain;background:rgba(10,4,20,.6);display:block}
   .lb-hint{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:rgba(255,255,255,.55);font-size:13px}
 
   /* ===== О НАС / КАК НОСИТЬ / ОТЗЫВЫ / КОНТАКТЫ ===== */
@@ -399,7 +364,6 @@
     .page h2{font-size:30px}
     .pm-card{grid-template-columns:1fr;max-height:88vh}
     .pm-art{min-height:240px;border-radius:22px 22px 0 0}
-    .pm-art .big-letter{font-size:100px}
     .pm-info{padding:22px}
     .pm-close{top:10px;right:10px}
     .slide-nav{width:36px;height:36px}
@@ -922,7 +886,7 @@
   <div class="pm-card">
     <button class="pm-close" id="pmClose">×</button>
     <div class="pm-art" id="pmArt">
-      <span class="big-letter" id="pmLetter">У</span>
+      <img class="pm-img" id="pmImg" alt="">
       <button class="zoom-btn" id="pmZoom">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="11" y1="8" x2="11" y2="14"/></svg>
         Увеличить
@@ -946,7 +910,7 @@
 
 <!-- ===== ЛАЙТБОКС ===== -->
 <div class="lightbox" id="lightbox">
-  <div class="lb-art" id="lbArt"><span id="lbLetter">У</span></div>
+  <div class="lb-art" id="lbArt"><img class="lb-img" id="lbImg" alt=""></div>
   <div class="lb-hint">Нажмите в любом месте, чтобы закрыть</div>
 </div>
 
@@ -954,7 +918,7 @@
 /* ================= ДАННЫЕ ТОВАРОВ ================= */
 const PRODUCTS = [
   {
-    id:'ugolek', letter:'У',
+    id:'ugolek', img:'1.png',
     name:'Уголёк и Пушинка',
     who:'демон с крылышками и ангелочек',
     price:7000, label:'дуэт',
@@ -970,7 +934,7 @@ const PRODUCTS = [
     ]
   },
   {
-    id:'polnoch', letter:'П',
+    id:'polnoch', img:'2.png',
     name:'Полночь и Туман',
     who:'чёрный кот и пятнистый молчун',
     price:7000, label:'дуэт',
@@ -986,7 +950,7 @@ const PRODUCTS = [
     ]
   },
   {
-    id:'dymka', letter:'Д',
+    id:'dymka', img:'3.png',
     name:'Дымка и Зефирка',
     who:'котики-сони в худи',
     price:7000, label:'дуэт',
@@ -1002,7 +966,7 @@ const PRODUCTS = [
     ]
   },
   {
-    id:'marcipan', letter:'М',
+    id:'marcipan', img:'4.png',
     name:'Марципан',
     who:'малыш с сердцем в шипах',
     price:3500, label:'',
@@ -1018,7 +982,7 @@ const PRODUCTS = [
     ]
   },
   {
-    id:'lunnoe', letter:'Л',
+    id:'lunnoe', img:'5.png',
     name:'Лунное трио',
     who:'мышата Малина, Бубльгум и Мята',
     price:10500, label:'трио',
@@ -1034,7 +998,7 @@ const PRODUCTS = [
     ]
   },
   {
-    id:'granat', letter:'Г',
+    id:'granat', img:'6.png',
     name:'Гранат',
     who:'хмурый кролик с рубиновыми глазами',
     price:3500, label:'',
@@ -1111,10 +1075,7 @@ function productCard(p){
   return `
   <article class="product" data-id="${p.id}">
     <div class="ph">
-      <div class="stub" style="background:${p.grad}">
-        <span class="stub-letter">${p.letter}</span>
-        <span class="stub-tag">Ренаж</span>
-      </div>
+      <img class="ph-img" src="${p.img}" alt="${p.name}" loading="lazy">
     </div>
     <div class="body">
       <h3>${p.name}</h3>
@@ -1179,7 +1140,7 @@ function renderCart(){
       const p = getP(id);
       return `
       <div class="d-item">
-        <div class="thumb" style="background:${p.grad}">${p.letter}</div>
+        <div class="thumb"><img src="${p.img}" alt=""></div>
         <div>
           <div class="t-name">${p.name}</div>
           <div class="t-price">${fmt(p.price)}${p.label ? ' · ' + p.label : ''}</div>
@@ -1204,7 +1165,7 @@ function renderFavs(){
     const p = getP(id);
     return `
     <div class="d-item">
-      <div class="thumb" style="background:${p.grad}">${p.letter}</div>
+      <div class="thumb"><img src="${p.img}" alt=""></div>
       <div>
         <div class="t-name">${p.name}</div>
         <div class="t-price">${fmt(p.price)}</div>
@@ -1241,8 +1202,8 @@ function openProduct(id){
 
   const art = $('#pmArt');
   art.style.background = p.grad;
-  art.style.borderRadius = '';
-  $('#pmLetter').textContent = p.letter;
+  $('#pmImg').src = p.img;
+  $('#pmImg').alt = p.name;
 
   $('#pmFav').classList.toggle('active', favs.includes(id));
   $('#productModal').classList.add('open');
@@ -1258,8 +1219,7 @@ function closeProduct(){
 function openLightbox(){
   if(!activeProductId) return;
   const p = getP(activeProductId);
-  $('#lbArt').style.background = p.grad;
-  $('#lbLetter').textContent = p.letter;
+  $('#lbImg').src = p.img;
   $('#lightbox').classList.add('open');
 }
 
